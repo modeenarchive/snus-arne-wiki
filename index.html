@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Henderson - Snus Arne Wiki</title>
+    <style>
+        :root {
+            --font-stack: sans-serif;
+            --text-color: #202122;
+            --link-color: #36b;
+            --link-hover: #447ff7;
+            --border-color: #a2a9b1;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            font-family: var(--font-stack);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            display: grid;
+            grid-template-columns: 176px 1fr;
+            grid-template-rows: 50px 1fr 60px;
+            grid-template-areas: 
+                "logo header"
+                "sidebar main"
+                "footer footer";
+        }
+
+        /* Top Header & Search */
+        header {
+            grid-area: header;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 24px;
+            border-bottom: 1px solid #eaecf0;
+            background-color: #ffffff;
+        }
+
+        .search-box input {
+            width: 250px;
+            padding: 6px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 2px;
+            font-size: 13px;
+        }
+
+        /* Sidebar Logo Area */
+        .logo-area {
+            grid-area: logo;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid #eaecf0;
+            font-weight: bold;
+            font-size: 14px;
+            letter-spacing: -0.5px;
+            background-color: #ffffff;
+            text-align: center;
+            line-height: 1.2;
+            padding: 5px;
+        }
+
+        /* Navigation Sidebar */
+        nav {
+            grid-area: sidebar;
+            padding: 16px;
+            font-size: 12px;
+            border-right: 1px solid #eaecf0;
+            background-color: #ffffff;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+        }
+
+        nav h3 {
+            font-size: 12px;
+            color: #54595d;
+            border-bottom: 1px solid #eaecf0;
+            margin: 0 0 6px 0;
+            padding-bottom: 2px;
+            font-weight: normal;
+        }
+
+        nav li {
+            margin-bottom: 6px;
+        }
+
+        nav a, main a {
+            color: var(--link-color);
+            text-decoration: none;
+        }
+
+        nav a:hover, main a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Content Container */
+        main {
+            grid-area: main;
+            padding: 24px 40px;
+            max-width: 1200px;
+        }
+
+        /* Article Formatting */
+        h1.firstHeading {
+            font-family: 'Linux Libertine', 'Georgia', 'Times', serif;
+            font-size: 2.7em;
+            line-height: 1.2;
+            margin-bottom: 0.25em;
+            padding-bottom: 0.17em;
+            border-bottom: 1px solid var(--border-color);
+            font-weight: normal;
+        }
+
+        h2 {
+            font-family: 'Linux Libertine', 'Georgia', 'Times', serif;
+            font-size: 1.5em;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+            margin-top: 1.5em;
+            font-weight: normal;
+        }
+
+        p {
+            font-size: 14px;
+            margin: 0.5em 0 1em 0;
+        }
+
+        /* Wiki Layout Elements */
+        .infobox {
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-light);
+            float: right;
+            clear: right;
+            margin: 0 0 1em 1em;
+            width: 22em;
+            font-size: 12px;
+            border-collapse: collapse;
+        }
+
+        .infobox th {
+            background-color: #cedff2;
+            text-align: center;
+            font-size: 14px;
+            padding: 4px;
+        }
+
+        .infobox td {
+            padding: 4px 6px;
+            vertical-align: top;
+        }
+
+        .infobox-label {
+            font-weight: bold;
+            width: 40%;
+        }
+
+        /* Infobox Image Elements */
+        .infobox-image-row td {
+            text-align: center;
+            padding: 8px;
+        }
+
+        .infobox-image {
+            max-width: 220px;
+            height: auto;
+            border: 1px solid var(--border-color);
+        }
+
+        .infobox-caption {
+            font-size: 11px;
+            color: #54595d;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .toc {
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-light);
+            padding: 12px;
+            font-size: 13px;
+            display: inline-block;
+            margin: 15px 0;
+            min-width: 200px;
+        }
+
+        .toc h2 {
+            font-size: 14px;
+            font-family: sans-serif;
+            font-weight: bold;
+            border: none;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 8px 0 0 0;
+        }
+
+        .toc li {
+            margin-bottom: 4px;
+        }
+
+        .toc-number {
+            color: #202122;
+            margin-right: 4px;
+        }
+
+        /* Footer Layout */
+        footer {
+            grid-area: footer;
+            background-color: var(--bg-light);
+            border-top: 1px solid var(--border-color);
+            padding: 20px;
+            font-size: 12px;
+            color: #54595d;
+        }
+    </style>
+</head>
+<body>
+
+    
+    <div class="logo-area">
+        SNUS ARNE<br>WIKI
+    </div>
+
+    <!-- Right Header Elements -->
+    <header>
+        <div class="search-box">
+            <input type="text" placeholder="Search Snus Arne Wiki" id="wikiSearch">
+        </div>
+    </header>
+
+    <!-- Side Directory Navigation -->
+    <nav>
+        <h3>Navigation</h3>
+        <ul>
+            <li><a href="#">Main page</a></li>
+            <li><a href="#">Contents</a></li>
+            <li><a href="#">Current events</a></li>
+            <li><a href="#">Random article</a></li>
+            <li><a href="#">About Snus Arne Wiki</a></li>
+        </ul>
+
+        <h3>Contribute</h3>
+        <ul>
+            <li><a href="#">Help</a></li>
+            <li><a href="#">Learn to edit</a></li>
+            <li><a href="#">Community portal</a></li>
+            <li><a href="#">Recent changes</a></li>
+        </ul>
+    </nav>
+
+    <!-- Core Content Pane -->
+    <main>
+        <h1 class="firstHeading" id="title-display">David Henderson</h1>
+        
+        <!-- Standard Right-aligned Infobox Card -->
+        <table class="infobox">
+            <tr>
+                <th colspan="2">David Henderson</th>
+            </tr>
+            <tr class="infobox-image-row">
+                <td colspan="2">
+                    <!-- Note: Discord CDN links expire quickly. If the image breaks, replace the src below with your local image path like "profile.png" -->
+                    <img class="infobox-image" src="https://cdn.discordapp.com/attachments/1509990109305503825/1511472500209614868/2b3j4bb.png?ex=6a2093f5&is=6a1f4275&hm=c577475a4f679b00f90a7d78a1782fcebc8f928bd6b670999a0b861e8bf5c367&" alt="David Henderson Profile Photograph" onerror="this.onerror=null; this.src='https://wikimedia.org';">
+                    <span class="infobox-caption">Henderson photographed in 2026.</span>
+                </td>
+            </tr>
+            <tr>
+                <td class="infobox-label">Born</td>
+                <td>March 14th, 2008<br>Sulphur, Louisiana, U.S.</td>
+            </tr>
+            <tr>
+                <td class="infobox-label">Education</td>
+                <td>Convention Discipleship Center</td>
+            </tr>
+            <tr>
+                <td class="infobox-label">Occupations</td>
+                <td>None (unemployed)</td>
+            </tr>
+            <tr>
+                <td class="infobox-label">Known for</td>
+                <td>Being hacked</td>
+            </tr>
+        </table>
+
+        <p><strong>David Henderson</strong>, also gone by his Discord username OMEGA, real name Andrew Allen, is a member of a niche online community known as Snus arne. Within this community, he has gained recognition regarding his behaviour, especially his public allegations concerning his interactions with 13-year-old girls.</p>
+
+        <!-- Dynamic Table of Contents Box -->
+        <div class="toc">
+            <h2>Contents</h2>
+            <ul>
+                <li><a href="#early-life"><span class="toc-number">1</span> Early Life and Education</a></li>
+                <li><a href="#career"><span class="toc-number">2</span> Career and Activities</a></li>
+                <li><a href="#reputation"><span class="toc-number">3</span> Public Image</a></li>
+            </ul>
+        </div>
+
+        <!-- Section Breaks -->
+        <h2 id="early-life">Early Life and Education</h2>
+        <p>David Henderson (who also uses the name Andrew Allen) experienced a highly unstable and traumatic childhood. His biological father lost custody of him early on following convictions or allegations involving the sexual abuse of young children. As a result, David and his brother lived with their mother and her romantic partner. During this period, the children were subjected to severe sexual abuse by the mother's partner, which ultimately led to authorities removing them from the home.David and his brother were subsequently placed in the care of their aunt and uncle. However, the trauma from their past manifested in harmful behaviors, and their aunt eventually discovered the brothers engaging in sexual activity. This led to David's arrest and legal charges. Given the gravity of the situation and his psychological history, authorities presented him with a choice between placement in a psychiatric hospital or a correctional facility. His final placement remains unknown. He attended academic sessions and foundational training programmes at the Convention Discipleship Center.</p>
+
+        <h2 id="career">Personal Life</h2>
+        <p>Henderson's favourite band is Imagine Dragons, he regurarly sings their songs to people through VC. Henderson loves Hazbin Hotel and Minecraft Jenny Mod. Henderson is a christian, he attends church regurarly.</p>
+
+        <h2 id="reputation">Public Image</h2>
+        <p>Local accounts and peer reports consistently document a distinct societal impact, character traits, and behavioral characteristics universally summarised as "being cool."</p>
+    </main>
+
+    <!-- Footer Meta-data Area -->
+    <footer>
+        This page was last edited on 2 June 2026, at 23:35 (UTC).<br>
